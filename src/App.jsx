@@ -2,6 +2,7 @@ import './App.css'
 import { ogloszenia } from './components/Dane.jsx'
 import Header from './components/Header.jsx'
 import ListaOgloszen from './components/ListaOgloszen.jsx'
+import 
 
 function App() {
   return (
