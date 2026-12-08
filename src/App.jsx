@@ -1,10 +1,11 @@
 import './App.css'
-import { ogloszenia } from './dane.jsx'
+import { ogloszenia } from './components/dane.jsx'
+import Header from './components/header.jsx'
 
 function App() {
   return (
     <main className="container py-4 text-center">
-      <h1>Giełda Podręczników</h1>
+      <Header />
       <p>Witaj w naszej giełdzie podręczników!</p>
       <div className="row g-3 mt-2">
         {ogloszenia.map((ogloszenie) => (
