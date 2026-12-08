@@ -1,25 +1,39 @@
 import { useState } from 'react'
 
-function Formularz() {
-  const [formData, setFormData] = useState({
-    tytul: '',
-    przedmiot: '',
-    klasa: '',
-    cena: '',
-    stan: '',
-    sprzedane: false,
-  })
+const poczatkoweDane = {
+  tytul: '',
+  przedmiot: '',
+  klasa: '',
+  cena: '',
+  stan: '',
+  sprzedane: false,
+}
+
+function Formularz({ onDodaj }) {
+  const [formData, setFormData] = useState(poczatkoweDane)
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target
+    const newValue = type === 'checkbox'
+      ? checked
+      : type === 'number' && value !== ''
+        ? Number(value)
+        : value
+
     setFormData((previousData) => ({
       ...previousData,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: newValue,
     }))
   }
 
   function handleSubmit(event) {
     event.preventDefault()
+    onDodaj({
+      ...formData,
+      klasa: Number(formData.klasa),
+      cena: Number(formData.cena),
+    })
+    setFormData(poczatkoweDane)
   }
 
   return (
@@ -114,7 +128,7 @@ function Formularz() {
         />
         <label htmlFor="sprzedane" className="form-check-label">Sprzedane</label>
       </div>
-      <button type="submit" className="btn btn-primary">Dodaj ogłoszenie</button>
+      <button type="submit" className="btn btn-primary">Dodaj</button>
     </form>
   )
 }
