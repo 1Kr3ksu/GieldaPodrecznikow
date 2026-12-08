@@ -1,6 +1,6 @@
 function KartaOgloszenia({ ogloszenie }) {
   return (
-    <article className="card h-100 text-start">
+    <article className="card h-100 text-start" >
       <div className="card-body">
         <h2 className="card-title h5">{ogloszenie.tytul}</h2>
         <p className="card-text mb-1">ID: {ogloszenie.id}</p>
