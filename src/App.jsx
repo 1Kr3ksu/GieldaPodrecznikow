@@ -18,12 +18,18 @@ function App() {
     console.log('Dodano ogłoszenie:', dodaneOgloszenie)
   }
 
+  function usunOgloszenie(id) {
+    setListaOgloszen((poprzednieOgloszenia) =>
+      poprzednieOgloszenia.filter((ogloszenie) => ogloszenie.id !== id),
+    )
+  }
+
   return (
     <main className="container py-4 text-center">
       <Header />
       <p>Witaj w naszej giełdzie podręczników!</p>
       <Formularz onDodaj={dodajOgloszenie} />
-      <ListaOgloszen ogloszenia={listaOgloszen} />
+      <ListaOgloszen ogloszenia={listaOgloszen} onUsun={usunOgloszenie} />
     </main>
   )
 }

@@ -1,6 +1,6 @@
-function KartaOgloszenia({ ogloszenie }) {
+function KartaOgloszenia({ ogloszenie, onUsun }) {
   return (
-    <article className="card h-100 text-start" >
+    <article className="card h-100 text-start">
       <div className="card-body">
         <h2 className="card-title h5">{ogloszenie.tytul}</h2>
         <p className="card-text mb-1">ID: {ogloszenie.id}</p>
@@ -11,6 +11,13 @@ function KartaOgloszenia({ ogloszenie }) {
         <span className={`badge ${ogloszenie.sprzedane ? 'text-bg-secondary' : 'text-bg-success'}`}>
           {ogloszenie.sprzedane ? 'Sprzedane' : 'Dostępne'}
         </span>
+        <button
+          type="button"
+          className="btn btn-outline-danger mt-3"
+          onClick={() => onUsun(ogloszenie.id)}
+        >
+          Usuń
+        </button>
       </div>
     </article>
   )
