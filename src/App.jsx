@@ -1,6 +1,6 @@
 import './App.css'
-import { ogloszenia } from './components/Dane.jsx'
-import Header from './components/Header.jsx'
+import { ogloszenia } from './components/dane.jsx'
+import Header from './components/header.jsx'
 import KartaOgloszenia from './components/KartaOgloszenia.jsx'
 
 function App() {
