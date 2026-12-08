@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './App.css'
 import { ogloszenia } from './components/Dane.jsx'
 import Header from './components/Header.jsx'
@@ -7,16 +7,15 @@ import Formularz from './components/Formularz.jsx'
 
 function App() {
   const [listaOgloszen, setListaOgloszen] = useState(ogloszenia)
+  const nastepneId = useRef(
+    ogloszenia.reduce((maxId, ogloszenie) => Math.max(maxId, ogloszenie.id), 0) + 1,
+  )
 
   function dodajOgloszenie(noweOgloszenie) {
-    setListaOgloszen((poprzednieOgloszenia) => {
-      const najwyzszeId = poprzednieOgloszenia.reduce(
-        (maxId, ogloszenie) => Math.max(maxId, ogloszenie.id),
-        0,
-      )
-
-      return [...poprzednieOgloszenia, { ...noweOgloszenie, id: najwyzszeId + 1 }]
-    })
+    const dodaneOgloszenie = { ...noweOgloszenie, id: nastepneId.current }
+    nastepneId.current += 1
+    setListaOgloszen((poprzednieOgloszenia) => [...poprzednieOgloszenia, dodaneOgloszenie])
+    console.log('Dodano ogłoszenie:', dodaneOgloszenie)
   }
 
   return (
