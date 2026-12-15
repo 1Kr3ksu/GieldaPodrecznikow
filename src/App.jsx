@@ -8,11 +8,13 @@ import Formularz from './components/Formularz.jsx'
 function App() {
   const [listaOgloszen, setListaOgloszen] = useState(ogloszenia)
   const [fraza, setFraza] = useState('')
+  const [przedmiot, setPrzedmiot] = useState('Wszystkie')
   const nastepneId = useRef(
     ogloszenia.reduce((maxId, ogloszenie) => Math.max(maxId, ogloszenie.id), 0) + 1,
   )
   const pasujaceOgloszenia = listaOgloszen.filter((ogloszenie) =>
-    ogloszenie.tytul.toLocaleLowerCase('pl-PL').includes(fraza.trim().toLocaleLowerCase('pl-PL')),
+    (przedmiot === 'Wszystkie' || ogloszenie.przedmiot === przedmiot) &&
+      ogloszenie.tytul.toLocaleLowerCase('pl-PL').includes(fraza.trim().toLocaleLowerCase('pl-PL')),
   )
 
   function dodajOgloszenie(noweOgloszenie) {
@@ -42,6 +44,20 @@ function App() {
           value={fraza}
           onChange={(event) => setFraza(event.target.value)}
         />
+      </div>
+      <div className="mb-3 text-start">
+        <label htmlFor="filtr-przedmiotu" className="form-label">Filtruj po przedmiocie</label>
+        <select
+          id="filtr-przedmiotu"
+          className="form-select"
+          value={przedmiot}
+          onChange={(event) => setPrzedmiot(event.target.value)}
+        >
+          <option value="Wszystkie">Wszystkie</option>
+          {[...new Set(ogloszenia.map((ogloszenie) => ogloszenie.przedmiot))].map((nazwaPrzedmiotu) => (
+            <option key={nazwaPrzedmiotu} value={nazwaPrzedmiotu}>{nazwaPrzedmiotu}</option>
+          ))}
+        </select>
       </div>
       {pasujaceOgloszenia.length > 0 ? (
         <ListaOgloszen ogloszenia={pasujaceOgloszenia} onUsun={usunOgloszenie} />
