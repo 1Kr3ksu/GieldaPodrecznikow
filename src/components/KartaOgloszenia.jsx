@@ -1,4 +1,4 @@
-function KartaOgloszenia({ ogloszenie, onUsun }) {
+function KartaOgloszenia({ ogloszenie, onUsun, onZmienStatus }) {
   return (
     <article className="card h-100 text-start">
       <div className="card-body">
@@ -11,6 +11,13 @@ function KartaOgloszenia({ ogloszenie, onUsun }) {
         <span className={`badge ${ogloszenie.sprzedane ? 'text-bg-secondary' : 'text-bg-success'}`}>
           {ogloszenie.sprzedane ? 'Sprzedane' : 'Dostępne'}
         </span>
+        <button
+          type="button"
+          className="btn btn-outline-primary mt-3 me-2"
+          onClick={() => onZmienStatus(ogloszenie.id)}
+        >
+          {ogloszenie.sprzedane ? 'Oznacz jako dostępne' : 'Oznacz jako sprzedane'}
+        </button>
         <button
           type="button"
           className="btn btn-outline-danger mt-3"

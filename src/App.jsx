@@ -30,6 +30,16 @@ function App() {
     )
   }
 
+  function przelaczStatusOgloszenia(id) {
+    setListaOgloszen((poprzednieOgloszenia) =>
+      poprzednieOgloszenia.map((ogloszenie) =>
+        ogloszenie.id === id
+          ? { ...ogloszenie, sprzedane: !ogloszenie.sprzedane }
+          : ogloszenie,
+      ),
+    )
+  }
+
   return (
     <main className="container py-4 text-center">
       <Header />
@@ -61,7 +71,11 @@ function App() {
       </div>
       <p className="text-start">Wyświetlono {pasujaceOgloszenia.length} z {listaOgloszen.length}</p>
       {pasujaceOgloszenia.length > 0 ? (
-        <ListaOgloszen ogloszenia={pasujaceOgloszenia} onUsun={usunOgloszenie} />
+        <ListaOgloszen
+          ogloszenia={pasujaceOgloszenia}
+          onUsun={usunOgloszenie}
+          onZmienStatus={przelaczStatusOgloszenia}
+        />
       ) : (
         <p role="status">Nie znaleziono ogłoszeń pasujących do wyszukiwania.</p>
       )}
