@@ -59,6 +59,7 @@ function App() {
           ))}
         </select>
       </div>
+      <p className="text-start">Wyświetlono {pasujaceOgloszenia.length} z {listaOgloszen.length}</p>
       {pasujaceOgloszenia.length > 0 ? (
         <ListaOgloszen ogloszenia={pasujaceOgloszenia} onUsun={usunOgloszenie} />
       ) : (
