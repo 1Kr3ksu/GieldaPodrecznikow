@@ -7,8 +7,12 @@ import Formularz from './components/Formularz.jsx'
 
 function App() {
   const [listaOgloszen, setListaOgloszen] = useState(ogloszenia)
+  const [fraza, setFraza] = useState('')
   const nastepneId = useRef(
     ogloszenia.reduce((maxId, ogloszenie) => Math.max(maxId, ogloszenie.id), 0) + 1,
+  )
+  const pasujaceOgloszenia = listaOgloszen.filter((ogloszenie) =>
+    ogloszenie.tytul.toLocaleLowerCase('pl-PL').includes(fraza.trim().toLocaleLowerCase('pl-PL')),
   )
 
   function dodajOgloszenie(noweOgloszenie) {
@@ -29,7 +33,21 @@ function App() {
       <Header />
       <p>Witaj w naszej giełdzie podręczników!</p>
       <Formularz onDodaj={dodajOgloszenie} />
-      <ListaOgloszen ogloszenia={listaOgloszen} onUsun={usunOgloszenie} />
+      <div className="mt-4 mb-3 text-start">
+        <label htmlFor="wyszukiwanie" className="form-label">Szukaj podręcznika po tytule</label>
+        <input
+          id="wyszukiwanie"
+          type="search"
+          className="form-control"
+          value={fraza}
+          onChange={(event) => setFraza(event.target.value)}
+        />
+      </div>
+      {pasujaceOgloszenia.length > 0 ? (
+        <ListaOgloszen ogloszenia={pasujaceOgloszenia} onUsun={usunOgloszenie} />
+      ) : (
+        <p role="status">Nie znaleziono ogłoszeń pasujących do wyszukiwania.</p>
+      )}
     </main>
   )
 }
